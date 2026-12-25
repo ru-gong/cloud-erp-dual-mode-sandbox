@@ -26,13 +26,16 @@ if [ ! -f frontend/dist/index.html ] && command -v npm >/dev/null 2>&1; then
     (cd frontend && npm run build)
 fi
 
+HOST="${SANDBOX_HOST:-127.0.0.1}"
+PORT="${SANDBOX_PORT:-8890}"
+
 if [ -f frontend/dist/index.html ]; then
     echo "================================================================"
     echo " 云枢 ERP · 双模业财离线实操沙箱已就绪"
-    echo " 浏览器访问地址: http://127.0.0.1:8890/"
+    echo " 浏览器访问地址: http://${HOST}:${PORT}/"
     echo " (如需前端热更新端口 5188，请运行: ./run_sandbox.sh --dev)"
     echo "================================================================"
 else
-    echo "前端构建尚未就绪，仅启动后端 API: http://127.0.0.1:8890/api/system/state"
+    echo "前端构建尚未就绪，仅启动后端 API: http://${HOST}:${PORT}/api/system/state"
 fi
-exec ./backend/.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8890 --workers 1
+exec ./backend/.venv/bin/python -m uvicorn backend.app.main:app --host "$HOST" --port "$PORT" --workers 1

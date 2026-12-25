@@ -82,8 +82,7 @@ async def account_transaction(request, call_next):
         db.LOCK.release()
 
 
-app.add_middleware(CORSMiddleware, allow_origins=['http://127.0.0.1:5188','http://localhost:5188',
-                   'http://127.0.0.1:8890','http://localhost:8890'], allow_methods=['*'], allow_headers=['*'])
+app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['*'], allow_headers=['*'])
 
 
 @app.exception_handler(BusinessError)
